@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<employees>
+    <employee>
+        <regNo>REG101</regNo>
+        <name>Hrudaya G</name>
+        <department>Engineering</department>
+        <skill>JavaScript</skill>
+        <skill>XML</skill>
+        <project>Math Operation</project>
+    </employee>
+
+    <employee>
+        <regNo>REG102</regNo>
+        <name>Akash</name>
+        <department>IT</department>
+        <skill>XSLT</skill>
+        <skill>HTML</skill>
+        <project>Address Book System</project>
+    </employee>
+
+    <employee>
+        <regNo>REG103</regNo>
+        <name>Joel</name>
+        <department>Management</department>
+        <skill>Database</skill>
+        <skill>MySQL</skill>
+        <project>Hotel Reservation System</project>
+    </employee>
+</employees>

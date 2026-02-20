@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Skills Directory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Employee Skills Directory</h2>
+
+    <div class="controls">
+        <input type="text" id="searchInput"
+               placeholder="🔍 Search by Name..."
+               onkeyup="searchTable()">
+
+        <select id="deptFilter" onchange="filterDepartment()">
+            <option value="">All Departments</option>
+            <option value="Engineering">Engineering</option>
+            <option value="IT">IT</option>
+            <option value="Management">Management</option>
+        </select>
+    </div>
+
+    <div id="tableContainer"></div>
+
+    <div class="footer">
+        Total Employees: <span id="employeeCount">0</span>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+fetch("employees.xml")
+    .then(response => response.text())
+    .then(xmlText => {
+        let parser = new DOMParser();
+        let xml = parser.parseFromString(xmlText, "text/xml");
+
+        fetch("directory.xsl")
+            .then(response => response.text())
+            .then(xslText => {
+                let xsl = parser.parseFromString(xslText, "text/xml");
+
+                let processor = new XSLTProcessor();
+                processor.importStylesheet(xsl);
+
+                let result = processor.transformToFragment(xml, document);
+                document.getElementById("tableContainer").appendChild(result);
+
+                updateCount();
+            });
+    });
+
+function updateCount() {
+    let rows = document.querySelectorAll("#employeeTable tr");
+    document.getElementById("employeeCount").innerText = rows.length - 1;
+}
+</script>
+
+</body>
+</html>
